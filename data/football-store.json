@@ -1,0 +1,428 @@
+{
+  "users": [],
+  "leagues": [
+    {
+      "id": "tz-nbc",
+      "name": "NBC Premier League",
+      "region": "Tanzania",
+      "country": "Tanzania",
+      "logoUrl": "",
+      "active": true
+    },
+    {
+      "id": "tz-champ",
+      "name": "Championship League",
+      "region": "Tanzania",
+      "country": "Tanzania",
+      "logoUrl": "",
+      "active": true
+    },
+    {
+      "id": "tz-first",
+      "name": "First League",
+      "region": "Tanzania",
+      "country": "Tanzania",
+      "logoUrl": "",
+      "active": true
+    },
+    {
+      "id": "tz-regional",
+      "name": "Regional Football Competitions",
+      "region": "Tanzania",
+      "country": "Tanzania",
+      "logoUrl": "",
+      "active": true
+    },
+    {
+      "id": "eu-epl",
+      "name": "English Premier League",
+      "region": "Europe",
+      "country": "England",
+      "logoUrl": "",
+      "active": true
+    },
+    {
+      "id": "eu-laliga",
+      "name": "Spanish La Liga",
+      "region": "Europe",
+      "country": "Spain",
+      "logoUrl": "",
+      "active": true
+    },
+    {
+      "id": "eu-seriea",
+      "name": "Italian Serie A",
+      "region": "Europe",
+      "country": "Italy",
+      "logoUrl": "",
+      "active": true
+    },
+    {
+      "id": "eu-bundes",
+      "name": "German Bundesliga",
+      "region": "Europe",
+      "country": "Germany",
+      "logoUrl": "",
+      "active": true
+    },
+    {
+      "id": "eu-ligue1",
+      "name": "French Ligue 1",
+      "region": "Europe",
+      "country": "France",
+      "logoUrl": "",
+      "active": true
+    },
+    {
+      "id": "eu-ucl",
+      "name": "UEFA Champions League",
+      "region": "Europe",
+      "country": "Europe",
+      "logoUrl": "",
+      "active": true
+    },
+    {
+      "id": "eu-uel",
+      "name": "UEFA Europa League",
+      "region": "Europe",
+      "country": "Europe",
+      "logoUrl": "",
+      "active": true
+    },
+    {
+      "id": "eu-uecl",
+      "name": "UEFA Conference League",
+      "region": "Europe",
+      "country": "Europe",
+      "logoUrl": "",
+      "active": true
+    },
+    {
+      "id": "af-caf-cl",
+      "name": "CAF Champions League",
+      "region": "Africa",
+      "country": "Africa",
+      "logoUrl": "",
+      "active": true
+    },
+    {
+      "id": "af-caf-cc",
+      "name": "CAF Confederation Cup",
+      "region": "Africa",
+      "country": "Africa",
+      "logoUrl": "",
+      "active": true
+    },
+    {
+      "id": "af-national",
+      "name": "African National Competitions",
+      "region": "Africa",
+      "country": "Africa",
+      "logoUrl": "",
+      "active": true
+    },
+    {
+      "id": "af-domestic",
+      "name": "African Domestic Leagues",
+      "region": "Africa",
+      "country": "Africa",
+      "logoUrl": "",
+      "active": true
+    }
+  ],
+  "matches": [
+    {
+      "id": "m-tz-derby",
+      "leagueId": "tz-nbc",
+      "homeTeam": "Young Africans",
+      "homeLogo": "",
+      "awayTeam": "Simba SC",
+      "awayLogo": "",
+      "kickoffAt": "2026-12-19T18:54:36.517Z",
+      "venue": "Benjamin Mkapa Stadium, Dar es Salaam",
+      "status": "upcoming",
+      "homeScore": 0,
+      "awayScore": 0,
+      "accessTier": "free",
+      "featured": true,
+      "streamType": null,
+      "streamUrl": "",
+      "broadcasterNote": "Authorized stream URL pending admin setup",
+      "authorizedSourceNote": ""
+    },
+    {
+      "id": "m-tz-azam",
+      "leagueId": "tz-nbc",
+      "homeTeam": "Azam FC",
+      "homeLogo": "",
+      "awayTeam": "Singida Black Stars",
+      "awayLogo": "",
+      "kickoffAt": "2026-12-19T19:54:36.518Z",
+      "venue": "Azam Complex, Chamazi",
+      "status": "upcoming",
+      "homeScore": 0,
+      "awayScore": 0,
+      "accessTier": "free",
+      "featured": false,
+      "streamType": null,
+      "streamUrl": "",
+      "broadcasterNote": "Authorized stream URL pending admin setup",
+      "authorizedSourceNote": ""
+    },
+    {
+      "id": "m-eu-ucl",
+      "leagueId": "eu-ucl",
+      "homeTeam": "Real Madrid",
+      "homeLogo": "",
+      "awayTeam": "Arsenal",
+      "awayLogo": "",
+      "kickoffAt": "2026-12-19T20:42:36.518Z",
+      "venue": "Estadio Santiago Bernabéu",
+      "status": "upcoming",
+      "homeScore": 0,
+      "awayScore": 0,
+      "accessTier": "premium",
+      "featured": true,
+      "streamType": null,
+      "streamUrl": "",
+      "broadcasterNote": "Premium stream — attach authorized broadcaster link in Admin",
+      "authorizedSourceNote": ""
+    },
+    {
+      "id": "m-eu-epl",
+      "leagueId": "eu-epl",
+      "homeTeam": "Liverpool",
+      "homeLogo": "",
+      "awayTeam": "Manchester City",
+      "awayLogo": "",
+      "kickoffAt": "2026-12-19T21:54:36.518Z",
+      "venue": "Anfield, Liverpool",
+      "status": "upcoming",
+      "homeScore": 0,
+      "awayScore": 0,
+      "accessTier": "premium",
+      "featured": true,
+      "streamType": null,
+      "streamUrl": "",
+      "broadcasterNote": "Authorized stream URL pending admin setup",
+      "authorizedSourceNote": ""
+    },
+    {
+      "id": "m-eu-laliga",
+      "leagueId": "eu-laliga",
+      "homeTeam": "FC Barcelona",
+      "homeLogo": "",
+      "awayTeam": "Atlético Madrid",
+      "awayLogo": "",
+      "kickoffAt": "2026-12-19T23:54:36.518Z",
+      "venue": "Estadi Olímpic Lluís Companys",
+      "status": "upcoming",
+      "homeScore": 0,
+      "awayScore": 0,
+      "accessTier": "premium",
+      "featured": false,
+      "streamType": null,
+      "streamUrl": "",
+      "broadcasterNote": "Authorized stream URL pending admin setup",
+      "authorizedSourceNote": ""
+    },
+    {
+      "id": "m-eu-seriea",
+      "leagueId": "eu-seriea",
+      "homeTeam": "Inter Milan",
+      "homeLogo": "",
+      "awayTeam": "AC Milan",
+      "awayLogo": "",
+      "kickoffAt": "2026-12-20T14:54:36.518Z",
+      "venue": "San Siro, Milan",
+      "status": "upcoming",
+      "homeScore": 0,
+      "awayScore": 0,
+      "accessTier": "free",
+      "featured": false,
+      "streamType": null,
+      "streamUrl": "",
+      "broadcasterNote": "Authorized stream URL pending admin setup",
+      "authorizedSourceNote": ""
+    },
+    {
+      "id": "m-eu-bundes",
+      "leagueId": "eu-bundes",
+      "homeTeam": "Bayern Munich",
+      "homeLogo": "",
+      "awayTeam": "Borussia Dortmund",
+      "awayLogo": "",
+      "kickoffAt": "2026-12-20T18:54:36.518Z",
+      "venue": "Allianz Arena, Munich",
+      "status": "upcoming",
+      "homeScore": 0,
+      "awayScore": 0,
+      "accessTier": "premium",
+      "featured": false,
+      "streamType": null,
+      "streamUrl": "",
+      "broadcasterNote": "Authorized stream URL pending admin setup",
+      "authorizedSourceNote": ""
+    },
+    {
+      "id": "m-af-caf",
+      "leagueId": "af-caf-cl",
+      "homeTeam": "Al Ahly",
+      "homeLogo": "",
+      "awayTeam": "Mamelodi Sundowns",
+      "awayLogo": "",
+      "kickoffAt": "2026-12-19T20:54:36.518Z",
+      "venue": "Cairo International Stadium",
+      "status": "upcoming",
+      "homeScore": 0,
+      "awayScore": 0,
+      "accessTier": "premium",
+      "featured": true,
+      "streamType": null,
+      "streamUrl": "",
+      "broadcasterNote": "Authorized stream URL pending admin setup",
+      "authorizedSourceNote": ""
+    },
+    {
+      "id": "m-af-confed",
+      "leagueId": "af-caf-cc",
+      "homeTeam": "TP Mazembe",
+      "homeLogo": "",
+      "awayTeam": "RS Berkane",
+      "awayLogo": "",
+      "kickoffAt": "2026-12-20T20:54:36.518Z",
+      "venue": "Stade TP Mazembe, Lubumbashi",
+      "status": "upcoming",
+      "homeScore": 0,
+      "awayScore": 0,
+      "accessTier": "free",
+      "featured": false,
+      "streamType": null,
+      "streamUrl": "",
+      "broadcasterNote": "Authorized stream URL pending admin setup",
+      "authorizedSourceNote": ""
+    }
+  ],
+  "packages": [
+    {
+      "id": "pkg-daily",
+      "name": "Daily Pass",
+      "durationDays": 1,
+      "priceTzs": 2000,
+      "features": [
+        "24-hour access to all authorized Premium streams",
+        "Adaptive HD & Data-Saver mobile streaming",
+        "NBC Premier League, UEFA & CAF match alerts"
+      ],
+      "active": true
+    },
+    {
+      "id": "pkg-weekly",
+      "name": "Weekly Pass",
+      "durationDays": 7,
+      "priceTzs": 8000,
+      "features": [
+        "7-day access to all Premium live matches",
+        "Priority HD/Adaptive streaming for mobile & TV",
+        "Full access to Europe, Africa & Tanzania fixtures"
+      ],
+      "active": true
+    },
+    {
+      "id": "pkg-monthly",
+      "name": "Monthly Pro",
+      "durationDays": 30,
+      "priceTzs": 25000,
+      "features": [
+        "30-day unlimited access to Premium live TV",
+        "Low-bandwidth optimization for Tanzanian mobile networks",
+        "Match kickoff notifications & early featured coverage"
+      ],
+      "active": true
+    }
+  ],
+  "payments": [],
+  "ads": [
+    {
+      "id": "ad-1",
+      "title": "Install STARNIBO FOOTBALL TV on Android & Huawei",
+      "subtitle": "Add to your home screen for fast match access and lower data usage.",
+      "targetUrl": "https://starnibofootballtv.pages.dev",
+      "ctaLabel": "Learn More",
+      "active": true
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-welcome",
+      "userId": "all",
+      "title": "Welcome to STARNIBO FOOTBALL TV",
+      "message": "Authorized live football broadcasts for Tanzania, Africa, Europe, and worldwide. Admin can configure mobile-money numbers and official streams anytime.",
+      "category": "announcement",
+      "createdAt": "2026-12-19T16:54:36.518Z"
+    }
+  ],
+  "news": [
+    {
+      "id": "n-1",
+      "title": "Dar es Salaam Derby Headlines NBC Premier League Weekend",
+      "summary": "Supporters prepare for a packed evening at Benjamin Mkapa Stadium as domestic rivals battle for crucial table points.",
+      "region": "Tanzania",
+      "publishedAt": "2026-12-19T14:54:36.518Z"
+    },
+    {
+      "id": "n-2",
+      "title": "CAF Champions League Knockout Fixtures Set for High-Stakes Legs",
+      "summary": "Top African clubs finalize travel squads ahead of decisive home-and-away ties across Cairo, Dar es Salaam, and Pretoria.",
+      "region": "Africa",
+      "publishedAt": "2026-12-19T11:54:36.518Z"
+    },
+    {
+      "id": "n-3",
+      "title": "European Title Races Tighten Ahead of Champions League Matchweek",
+      "summary": "Premier League, La Liga, and Serie A contenders rotate lineups carefully with midweek continental broadcasts approaching.",
+      "region": "Europe",
+      "publishedAt": "2026-12-19T07:54:36.518Z"
+    }
+  ],
+  "settings": {
+    "platformName": "STARNIBO FOOTBALL TV",
+    "tagline": "YOUR HOME OF FOOTBALL.",
+    "logoUrl": "/src/assets/images/starnibo_tv_emblem_1797698983337.jpg",
+    "contactEmail": "support@starnibofootballtv.pages.dev",
+    "contactPhone": "Configure in Admin",
+    "contactWhatsapp": "Configure in Admin",
+    "announcement": "Authorized broadcasts only. Configure your real mobile-money numbers & official HLS/DASH stream links inside Admin Dashboard.",
+    "preferredDomain": "starnibofootballtv.pages.dev",
+    "paymentNumbers": [
+      {
+        "provider": "Mixx by Yas",
+        "accountName": "STARNIBO FOOTBALL TV",
+        "number": "Set number in Admin",
+        "instructions": "Dial *150*01# → Send Money / Lipa → Enter configured number → Submit transaction reference here.",
+        "enabled": true
+      },
+      {
+        "provider": "M-Pesa",
+        "accountName": "STARNIBO FOOTBALL TV",
+        "number": "Set number in Admin",
+        "instructions": "Dial *150*00# → Send Money / Lipa na M-Pesa → Enter configured number → Submit transaction reference here.",
+        "enabled": true
+      },
+      {
+        "provider": "Airtel Money",
+        "accountName": "STARNIBO FOOTBALL TV",
+        "number": "Set number in Admin",
+        "instructions": "Dial *150*60# → Send Money → Enter configured number → Submit transaction reference here.",
+        "enabled": true
+      },
+      {
+        "provider": "HaloPesa",
+        "accountName": "STARNIBO FOOTBALL TV",
+        "number": "Set number in Admin",
+        "instructions": "Dial *150*88# → Send Money → Enter configured number → Submit transaction reference here.",
+        "enabled": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    function isVerified() { return isSignedIn() && request.auth.token.email_verified == true; }
+    function isOwner(uid) { return isSignedIn() && request.auth.uid == uid; }
+    function isPlatformOwner() {
+      return isVerified() && (
+        request.auth.token.email == 'michaelbonface249@gmail.com' ||
+        (exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.isOwner == true)
+      );
+    }
+    function isAdmin() {
+      return isPlatformOwner() || (isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+    function hasActivePremium() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'active' &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.subscriptionStatus == 'active' &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.subscriptionExpiresAt > request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified() && isValidId(userId) && isOwner(userId) &&
+        incoming().role == 'user' &&
+        incoming().status == 'active' &&
+        incoming().subscriptionStatus == 'free' &&
+        incoming().createdAt == request.time;
+      allow update: if isVerified() && isValidId(userId) && (
+        (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'status', 'subscriptionStatus', 'subscriptionExpiresAt'])) ||
+        (isPlatformOwner() && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'role', 'status', 'subscriptionStatus', 'subscriptionExpiresAt'])) ||
+        (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['name']))
+      );
+      allow delete: if isValidId(userId) && isPlatformOwner();
+
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create, update: if isVerified() && isValidId(userId) && isValidId(docId) && isOwner(userId);
+        allow delete: if isPlatformOwner();
+      }
+    }
+
+    // Only verified owner can add or remove admins
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isValidId(adminId) && isPlatformOwner();
+    }
+
+    // Public sports catalog (managed strictly by admins)
+    match /leagues/{leagueId} {
+      allow read: if true;
+      allow write: if isValidId(leagueId) && isAdmin();
+    }
+    match /teams/{teamId} {
+      allow read: if true;
+      allow write: if isValidId(teamId) && isAdmin();
+    }
+    match /matches/{matchId} {
+      allow read: if true;
+      allow create, update: if isValidId(matchId) && isAdmin() &&
+        !('streamUrl' in incoming()) &&
+        incoming().homeTeam is string && incoming().homeTeam.size() >= 2 && incoming().homeTeam.size() <= 80 &&
+        incoming().awayTeam is string && incoming().awayTeam.size() >= 2 && incoming().awayTeam.size() <= 80 &&
+        incoming().leagueId is string && incoming().leagueId.size() >= 1 && incoming().leagueId.size() <= 128 &&
+        incoming().status in ['upcoming', 'live', 'ended'] &&
+        incoming().accessTier in ['free', 'premium'];
+      allow delete: if isValidId(matchId) && isAdmin();
+    }
+    match /advertisements/{adId} {
+      allow read: if true;
+      allow write: if isValidId(adId) && isAdmin();
+    }
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isValidId(settingId) && isAdmin();
+    }
+
+    // Protected authorized streaming links — premium requires active non-expired subscription or admin
+    match /streams/{streamId} {
+      allow get: if isValidId(streamId) && (
+        existing().accessTier == 'free' || hasActivePremium() || isAdmin()
+      );
+      allow list: if isAdmin();
+      allow create, update: if isValidId(streamId) && isAdmin() &&
+        incoming().matchId is string && incoming().matchId.size() >= 1 && incoming().matchId.size() <= 128 &&
+        incoming().type in ['hls', 'dash', 'embed'] &&
+        incoming().accessTier in ['free', 'premium'] &&
+        incoming().status in ['upcoming', 'live', 'ended'] &&
+        incoming().url is string && incoming().url.size() >= 8 && incoming().url.size() <= 600 &&
+        incoming().url.matches('^https?://.+');
+      allow delete: if isValidId(streamId) && isAdmin();
+    }
+
+    // Subscription packages readable publicly, writable by admin only
+    match /subscriptions/{subId} {
+      allow read: if true;
+      allow write: if isValidId(subId) && isAdmin();
+    }
+
+    // Payments: users create pending requests only; only admins approve/reject
+    match /payments/{paymentId} {
+      allow get: if isValidId(paymentId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(paymentId) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().reference is string && incoming().reference.size() >= 4 && incoming().reference.size() <= 80;
+      allow update: if isValidId(paymentId) && isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'verifiedAt', 'verifiedBy', 'adminNote']);
+      allow delete: if isPlatformOwner();
+    }
+
+    // Notifications: users see broadcasts ('all') or their own alerts
+    match /notifications/{notifId} {
+      allow get: if isValidId(notifId) && (existing().userId == 'all' || (isSignedIn() && existing().userId == request.auth.uid) || isAdmin());
+      allow list: if resource.data.userId == 'all' || (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin();
+      allow create, update, delete: if isValidId(notifId) && isAdmin();
+    }
+  }
+}

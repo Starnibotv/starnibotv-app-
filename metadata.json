@@ -1,0 +1,6 @@
+{
+  "name": "Starnibo Football TV",
+  "description": "A football entertainment platform for football news, match schedules, live scores and authorized live football streaming.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered fan or subscriber profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["user", "admin", "owner"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "subscriptionStatus": { "type": "string", "enum": ["free", "active", "expired"] },
+        "subscriptionExpiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "role", "status", "subscriptionStatus", "createdAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized platform administrator lookup record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "isOwner": { "type": "boolean" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "isOwner", "grantedAt"]
+    },
+    "League": {
+      "title": "League",
+      "description": "Football league or competition",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "region": { "type": "string", "enum": ["Tanzania", "Africa", "Europe", "Worldwide"] },
+        "logoUrl": { "type": "string", "maxLength": 400 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name", "region", "active"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Football club or national team",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "shortCode": { "type": "string", "minLength": 2, "maxLength": 5 },
+        "logoUrl": { "type": "string", "maxLength": 400 }
+      },
+      "required": ["name", "shortCode"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Scheduled, live, or finished football fixture (never stores protected stream URLs)",
+      "type": "object",
+      "properties": {
+        "matchName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "homeTeam": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "awayTeam": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "leagueId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "leagueName": { "type": "string", "maxLength": 100 },
+        "kickoffAt": { "type": "string", "format": "date-time" },
+        "venue": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["upcoming", "live", "ended"] },
+        "accessTier": { "type": "string", "enum": ["free", "premium"] },
+        "hasStream": { "type": "boolean" },
+        "streamType": { "type": "string", "enum": ["hls", "dash", "embed"] },
+        "featured": { "type": "boolean" }
+      },
+      "required": ["homeTeam", "awayTeam", "leagueId", "kickoffAt", "status", "accessTier"]
+    },
+    "Stream": {
+      "title": "Stream",
+      "description": "Authorized streaming source (protected server-side and by Firestore rules for premium matches)",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "matchName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "homeTeam": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "awayTeam": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "leagueId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "type": { "type": "string", "enum": ["hls", "dash", "embed"] },
+        "url": { "type": "string", "minLength": 8, "maxLength": 600 },
+        "accessTier": { "type": "string", "enum": ["free", "premium"] },
+        "status": { "type": "string", "enum": ["upcoming", "live", "ended"] },
+        "authorizedSourceNote": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["matchId", "type", "url", "accessTier", "status"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Subscription package definition or active grant",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 80 },
+        "durationDays": { "type": "number" },
+        "priceTzs": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name", "durationDays", "priceTzs", "active"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Mobile-money payment reference awaiting admin verification",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "packageId": { "type": "string", "maxLength": 128 },
+        "provider": { "type": "string", "enum": ["Mixx by Yas", "M-Pesa", "Airtel Money", "HaloPesa"] },
+        "reference": { "type": "string", "minLength": 4, "maxLength": 80 },
+        "amountTzs": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "packageId", "provider", "reference", "amountTzs", "status", "createdAt"]
+    },
+    "Advertisement": {
+      "title": "Advertisement",
+      "description": "Sponsored banner or campaign managed by admins",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 100 },
+        "targetUrl": { "type": "string", "maxLength": 400 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["title", "active"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Platform announcement or user alert",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 320 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "createdAt"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Platform branding, contact details, and Tanzania payment numbers",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string", "maxLength": 80 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "announcement": { "type": "string", "maxLength": 240 }
+      },
+      "required": ["platformName"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "User" }, "description": "User profiles" },
+    "/users/{userId}/private/{docId}": { "schema": { "$ref": "User" }, "description": "Isolated PII email/phone" },
+    "/admins/{adminId}": { "schema": { "$ref": "Admin" }, "description": "Admin RBAC markers" },
+    "/leagues/{leagueId}": { "schema": { "$ref": "League" }, "description": "Football leagues" },
+    "/teams/{teamId}": { "schema": { "$ref": "Team" }, "description": "Football teams" },
+    "/matches/{matchId}": { "schema": { "$ref": "Match" }, "description": "Match schedules and statuses" },
+    "/streams/{streamId}": { "schema": { "$ref": "Stream" }, "description": "Protected authorized stream URLs" },
+    "/subscriptions/{subId}": { "schema": { "$ref": "Subscription" }, "description": "Subscription packages and records" },
+    "/payments/{paymentId}": { "schema": { "$ref": "Payment" }, "description": "Mobile-money payment submissions" },
+    "/advertisements/{adId}": { "schema": { "$ref": "Advertisement" }, "description": "Platform advertisements" },
+    "/notifications/{notifId}": { "schema": { "$ref": "Notification" }, "description": "Notifications and announcements" },
+    "/settings/{settingId}": { "schema": { "$ref": "Settings" }, "description": "Global platform configuration" }
+  }
+}
