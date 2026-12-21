@@ -2,6 +2,6 @@ User-agent: *
 Allow: /
 Allow: /api/bootstrap
 Allow: /api/football/
-Disallow: /api/
+Allow: /api/
 
 Sitemap: https://starnibotv.onrender.com/sitemap.xml
