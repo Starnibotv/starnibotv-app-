@@ -2123,12 +2123,14 @@ app.patch('/api/admin/settings', requireAdmin, (req, res) => {
 // Explicitly serve robots.txt and sitemap.xml with exact MIME types so SPA fallback never intercepts them
 app.get('/robots.txt', (_req, res) => {
   const filePath = path.join(ROOT_DIR, IS_PROD ? 'dist' : 'public', 'robots.txt');
-  res.type('text/plain; charset=utf-8').setHeader('Cache-Control', 'public, max-age=3600');
+  res.type('text/plain; charset=utf-8').setHeader('Cache-Control', 'public, max-age=300');
   if (fs.existsSync(filePath)) {
     res.sendFile(filePath);
     return;
   }
-  res.send('User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://starnibotv.onrender.com/sitemap.xml\n');
+  res.send(
+    'User-agent: *\nAllow: /\nAllow: /api/bootstrap\nAllow: /api/football/\nDisallow: /api/\n\nSitemap: https://starnibotv.onrender.com/sitemap.xml\n'
+  );
 });
 
 app.get('/sitemap.xml', (_req, res) => {
