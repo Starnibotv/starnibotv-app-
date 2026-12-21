@@ -769,6 +769,12 @@ const app = express();
 app.set('trust proxy', true);
 app.use(express.json({ limit: '512kb' }));
 
+// Keep backend JSON API endpoints out of search indexes without restricting public pages
+app.use('/api', (_req, res, next) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  next();
+});
+
 // CORS for independent Cloudflare Pages frontend -> remote Express backend deployment
 app.use((req, res, next) => {
   const origin = req.headers.origin;
@@ -2112,6 +2118,29 @@ app.patch('/api/admin/settings', requireAdmin, (req, res) => {
   store.settings = { ...store.settings, ...parsed.data };
   saveStore(store);
   res.json(store.settings);
+});
+
+// Explicitly serve robots.txt and sitemap.xml with exact MIME types so SPA fallback never intercepts them
+app.get('/robots.txt', (_req, res) => {
+  const filePath = path.join(ROOT_DIR, IS_PROD ? 'dist' : 'public', 'robots.txt');
+  res.type('text/plain; charset=utf-8').setHeader('Cache-Control', 'public, max-age=3600');
+  if (fs.existsSync(filePath)) {
+    res.sendFile(filePath);
+    return;
+  }
+  res.send('User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://starnibotv.onrender.com/sitemap.xml\n');
+});
+
+app.get('/sitemap.xml', (_req, res) => {
+  const filePath = path.join(ROOT_DIR, IS_PROD ? 'dist' : 'public', 'sitemap.xml');
+  res.type('application/xml; charset=utf-8').setHeader('Cache-Control', 'public, max-age=3600');
+  if (fs.existsSync(filePath)) {
+    res.sendFile(filePath);
+    return;
+  }
+  res.send(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://starnibotv.onrender.com/</loc>\n    <lastmod>2026-12-21</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n'
+  );
 });
 
 async function startServer() {

@@ -28,6 +28,8 @@ self.addEventListener('fetch', (event) => {
   // Never cache dev server modules, Vite dep bundles, API responses, or live streaming segments
   if (
     p.startsWith('/api/') ||
+    p === '/robots.txt' ||
+    p === '/sitemap.xml' ||
     p.startsWith('/node_modules/') ||
     p.startsWith('/@vite/') ||
     p.startsWith('/@fs/') ||
